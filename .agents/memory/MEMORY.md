@@ -1,0 +1,23 @@
+- [Notification architecture](notification-arch.md) — sendPushAndLog returns the inserted row and broadcasts it over SSE; all notification data includes inviteId so per-session filtering works via JSONB containment.
+- [Notification SSE stream](notif-sse.md) — GET /api/notifications/:userId/stream; broadcaster lives in lib/notifications.ts (addNotifSseClient/removeNotifSseClient/broadcastNewNotif); 25s heartbeat; delete + clear endpoints also added.
+- [GeoBoard feature](geoboard.md) — auto-captures 5 camera frames when a contact grants location consent; stored in geo_photos table as base64 JPEG; viewed at /geoboard in app.
+- [Android camera warm-up black frames](android-camera-warmup.md) — must wait for 'playing' event + 700-900ms settle before drawImage/MediaRecorder.start(); 80ms timeout produces black photos/video on Android.
+- [Auth is localStorage-only](auth-model.md) — no OTP/session verification exists; useAuth just stores userId in localStorage, so any resolve/dismiss-style endpoint MUST verify ownership server-side.
+- [Screen Vision Feature](screen-vision.md) — getDisplayMedia → canvas frame → vision model; mutex ref, finally cleanup, 2.8MB backend cap, flexible JSON/prose parser.
+- [Path-router vs combined workflow](path-router-workflows.md) — artifact.toml (hidden dir) declares per-service ports, but `.replit [[ports]]` is the real source of truth for what's externally reachable; check it before choosing single vs per-artifact workflows.
+- [Google Sign-In as account recovery](google-signin-recovery.md) — closes the "rediscover userId after reinstall" gap; link/merge rules and the null-guard/transaction bugs a review caught.
+- [Telemetry privacy boundary](telemetry-privacy-boundary.md) — battery/speed/deviceInfo must never be broadcast over the token-based location SSE stream; only exposed via owner-scoped /api/sessions.
+- [Group Share / GMap feature](group-share.md) — one link → many participants; group tokens never touch invites table so they're invisible to live-map; dedicated SSE channel in group-shares.ts.
+- [Monetization / paywall system](monetization.md) — free-access + weekly-code subscription model; codes are separate from grants so one code can serve many users; admin routes gated by ADMIN_SECRET.
+- [Drizzle pg error codes](drizzle-pg-errors.md) — Postgres error code (e.g. unique violation 23505) lands on `err.cause.code`, not `err.code`, because drizzle wraps it in DrizzleQueryError.
+- [Mobile deploy Metro timeout](expo-mobile-deploy.md) — publish failures with "Metro timeout" on the mobile artifact mean check `expo install --check` for Expo package/SDK version drift first.
+- [Admin HQ dashboard](admin-hq-panel.md) — password-gated admin panel pattern: never hardcode the password client-side, verify server-side only.
+- [Path-router migration](path-router-migration.md) — this project moved from a single combined dev workflow to real per-artifact workflows; don't recreate the old combined one.
+- [api-server dev is build+run, not a watcher](api-server-dev-script.md) — editing a .ts route/schema file needs a workflow restart to take effect; HMR only covers the Vite frontend.
+- [Express route prefix gotcha](express-route-prefix.md) — app.ts mounts the entire router at `/api`; routes inside router files must NOT include `/api` prefix (e.g. use `/guardian/brief` not `/api/guardian/brief`).
+- [Guardian Brief feature](guardian-brief.md) — AI-generated natural-language situation reports per contact; GET /api/guardian/brief?userId=X; page at /guardian; dashboard quick-action entry.
+- [Invite sessions (permanent reusable links)](invite-sessions.md) — each consent link click creates a new invite_sessions row; location_updates always stored under inviteToken (not sessionToken) so all read endpoints stay intact.
+- [Timed GPS sharing](timed-gps-sharing.md) — session cap raised to 6 hours (was 10 min); Chrome cannot persist GPS after termination, so Android background sharing requires the installed app and foreground service.
+- [Quiet-device signal continuity](quiet-device-signal-continuity.md) — position estimator (dead reckoning + IP geo) keeps contacts visible when GPS is dark; heartbeat endpoint + live-map dashed ring.
+- [PWA fullscreen — no requestFullscreen](pwa-fullscreen.md) — never call requestFullscreen() programmatically; it shows the "To exit full screen" browser banner. Rely on manifest display:fullscreen for installed PWAs and 100dvh CSS for browser sessions.
+- [SW v4 — caching + background sync + update toast](sw-v4.md) — sw.js caches /assets/* (immutable) and app shell; background sync tag gps-buffer-flush wakes open tabs via FLUSH_OFFLINE_BUFFER message; SW_UPDATED triggers reload toast; GPS notification body says "up to 6 h".
