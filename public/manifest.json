@@ -1,0 +1,17 @@
+{
+  "name": "DeepFalcon — Secure Location Intelligence",
+  "short_name": "DeepFalcon",
+  "description": "Consent-led location intelligence with bank-grade consent tracking.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0A06",
+  "theme_color": "#0D0A06",
+  "icons": [
+    {
+      "src": "/falcon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
