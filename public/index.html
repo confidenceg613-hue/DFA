@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0A06">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="DeepFalcon">
+  <title>DeepFalcon — Secure Location Intelligence</title>
+  <meta name="description" content="Real-time location intelligence with surveillance-grade security. No app install required.">
+  <meta property="og:title" content="DeepFalcon — Secure Location Intelligence">
+  <meta property="og:description" content="Tap to grant secure location access. No account required.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/falcon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 L42 14 L36 38 L24 45 L12 38 L6 14 Z" fill="none" stroke="#E0A83E" stroke-width="2"/>
+        <path d="M24 10 L33 16 L30 30 L24 35 L18 30 L15 16 Z" fill="#E0A83E"/>
+        <circle cx="24" cy="22" r="3.4" fill="#0D0A06"/>
+      </svg>
+      <span>DEEPFALCON</span>
+    </a>
+    <nav>
+      <a class="nav-link" href="/admin">Admin HQ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">SECURE LOCATION INTELLIGENCE</div>
+      <h1>A timeless watchful presence for the people who matter.</h1>
+      <p class="lede">Consent-led location intelligence, carried on a single secure link. Tap to grant secure location access. No account required.</p>
+      <div class="cta-row">
+        <button id="grantBtn" class="btn btn-primary" type="button">Grant Secure Location Access</button>
+        <span class="hint">You control when sharing starts and stops.</span>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Capabilities">
+      <div class="feature">
+        <div class="dot"></div>
+        <h3>Consent-led</h3>
+        <p>Nothing is shared until you accept. Choose precise location, live sharing and device signals yourself.</p>
+      </div>
+      <div class="feature">
+        <div class="dot"></div>
+        <h3>Bank-grade consent tracking</h3>
+        <p>Every grant, movement and stop is written to an auditable consent ledger on the server.</p>
+      </div>
+      <div class="feature">
+        <div class="dot"></div>
+        <h3>Live Map</h3>
+        <p>Watch active beacons update in real time on a private, encrypted telemetry map.</p>
+      </div>
+      <div class="feature">
+        <div class="dot"></div>
+        <h3>Signal Fusion</h3>
+        <p>Coordinates, accuracy and device context combine into one clean intelligence picture.</p>
+      </div>
+    </section>
+
+    <section id="panel" class="panel hidden" aria-live="polite">
+      <!-- Step 1: consent -->
+      <div id="stepConsent" class="step">
+        <h2>Location Request</h2>
+        <p class="sub">Accepting opens a secure consent screen where you choose what to share.</p>
+
+        <label class="check">
+          <input type="checkbox" id="scopePrecise" checked disabled>
+          <span>
+            <strong>Precise Location</strong>
+            <small>Required to place your marker on the live map.</small>
+          </span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="scopeLive" checked>
+          <span>
+            <strong>Live Sharing</strong>
+            <small>Send location heartbeats while this page stays open.</small>
+          </span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="scopeDevice" checked>
+          <span>
+            <strong>Device Signals</strong>
+            <small>Browser and device metadata for session integrity.</small>
+          </span>
+        </label>
+
+        <label class="field">
+          <span>Label (optional)</span>
+          <input id="labelInput" maxlength="48" placeholder="e.g. Field team 01" autocomplete="off">
+        </label>
+
+        <div class="cta-row">
+          <button id="acceptBtn" class="btn btn-primary" type="button">Accept &amp; Share Location</button>
+          <button id="cancelBtn" class="btn btn-ghost" type="button">Cancel</button>
+        </div>
+        <p id="consentError" class="error hidden" role="alert"></p>
+      </div>
+
+      <!-- Step 2: manual fallback -->
+      <div id="stepFallback" class="step hidden">
+        <h2>Location unavailable</h2>
+        <p class="sub" id="fallbackMsg">Your browser denied or could not determine a location. You can enter coordinates manually to continue sharing.</p>
+        <div class="grid2">
+          <label class="field">
+            <span>Latitude (-90 to 90)</span>
+            <input id="manualLat" inputmode="decimal" placeholder="40.7128" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Longitude (-180 to 180)</span>
+            <input id="manualLng" inputmode="decimal" placeholder="-74.0060" autocomplete="off">
+          </label>
+        </div>
+        <div class="cta-row">
+          <button id="manualSubmit" class="btn btn-primary" type="button">Share this location</button>
+          <button id="fallbackCancel" class="btn btn-ghost" type="button">Cancel</button>
+        </div>
+        <p id="fallbackError" class="error hidden" role="alert"></p>
+      </div>
+
+      <!-- Step 3: active session -->
+      <div id="stepStatus" class="step hidden">
+        <div class="status-head">
+          <h2>Secure Session Active</h2>
+          <span id="statusBadge" class="badge live"><span class="pip"></span><span id="statusText">LIVE</span></span>
+        </div>
+        <div class="map-wrap">
+          <span class="map-caption">LIVE TELEMETRY</span>
+          <canvas id="map" aria-label="Location map"></canvas>
+        </div>
+        <div class="datagrid">
+          <div class="datum"><span>Session</span><strong id="dSession">—</strong></div>
+          <div class="datum"><span>Latitude</span><strong id="dLat">—</strong></div>
+          <div class="datum"><span>Longitude</span><strong id="dLng">—</strong></div>
+          <div class="datum"><span>Accuracy</span><strong id="dAcc">—</strong></div>
+          <div class="datum"><span>Last ping</span><strong id="dSeen">—</strong></div>
+          <div class="datum"><span>Source</span><strong id="dSource">—</strong></div>
+        </div>
+        <div class="cta-row">
+          <button id="refreshBtn" class="btn btn-primary btn-sm" type="button">Refresh Location</button>
+          <button id="stopBtn" class="btn btn-danger" type="button">Stop Sharing</button>
+        </div>
+        <p id="statusError" class="error hidden" role="alert"></p>
+        <p class="notice" id="statusNotice">Keep this page open to continue live sharing. Closing the page or pressing Stop Sharing ends the session.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>DeepFalcon — Secure Location Intelligence</span>
+    <span><a href="/admin">Admin HQ</a> · consent-led by design</span>
+  </footer>
+
+  <script src="/world.js"></script>
+  <script src="/map.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
