@@ -4,7 +4,9 @@ Secure location intelligence app.
 
 ## Live app
 
-https://deepfalcon-sepia.vercel.app
+https://dev39ongrj.dev.onappjet.com
+
+Original deployment: https://deepfalcon-sepia.vercel.app
 
 ## Admin HQ
 
